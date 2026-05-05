@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagelstudio Sky – Staufenberg</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #f5f0e8;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --dark: #1a1410;
+    --mid: #3d342a;
+    --muted: #8a7d6e;
+    --rose: #d4a5a0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.6rem 4rem;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 28rem;
+    margin-bottom: 3rem;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--dark);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.4rem;
+    transition: all 0.4s;
+    border: 1px solid var(--dark);
+    width: fit-content;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--dark);
+  }
+
+  .btn-primary::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    background: var(--warm-white);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(201, 169, 110, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 80%, rgba(212, 165, 160, 0.12) 0%, transparent 50%);
+  }
+
+  .hero-decoration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .hero-big-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 15vw, 14rem);
+    font-weight: 300;
+    color: rgba(201, 169, 110, 0.12);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .hero-ornament {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 3rem;
+    left: 3rem;
+    width: 7rem;
+    height: 7rem;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  .hero-badge .stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.1em; }
+  .hero-badge .rating { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--dark); }
+  .hero-badge .label { font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 6rem;
+    margin: 5rem 0 2rem;
+  }
+
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+
+  .section-divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 4rem 6rem 8rem;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .service-category {
+    padding: 3rem;
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    position: relative;
+    transition: background 0.4s;
+  }
+
+  .service-category:hover { background: rgba(201, 169, 110, 0.04); }
+
+  .service-category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .service-category-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
+
+  .service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .service-item:last-child { border-bottom: none; }
+
+  .service-name {
+    font-size: 0.9rem;
+    color: var(--dark);
+    letter-spacing: 0.03em;
+  }
+
+  .service-meta {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--mid);
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+
+  /* ── BOOKING ── */
+  .booking {
+    background: var(--dark);
+    padding: 7rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking::before {
+    content: 'Sky';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22rem;
+    font-style: italic;
+    color: rgba(201, 169, 110, 0.04);
+    right: -2rem;
+    bottom: -4rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .booking-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .booking-title em { font-style: italic; color: var(--gold); }
+
+  .booking-text {
+    font-size: 0.87rem;
+    line-height: 1.9;
+    color: rgba(250, 247, 242, 0.5);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.4rem;
+    transition: all 0.4s;
+    font-weight: 400;
+  }
+
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-gold::after { content: '→'; transition: transform 0.3s; }
+  .btn-gold:hover::after { transform: translateX(4px); }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+
+  .contact-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #100e0b;
+    padding: 2.5rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(201, 169, 110, 0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-logo span { color: var(--gold); font-style: italic; }
+
+  .footer-copy {
+    font-size: 0.68rem;
+    color: rgba(250, 247, 242, 0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ADDRESS BAR ── */
+  .address-bar {
+    background: var(--dark);
+    padding: 1.1rem 6rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .address-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: rgba(250, 247, 242, 0.65);
+  }
+
+  .address-bar-item span { color: var(--gold); font-size: 0.8rem; }
+
+  /* ── REVIEWS ── */
+  .reviews {
+    padding: 6rem 6rem 5rem;
+    background: var(--warm-white);
+  }
+
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--cream);
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+  }
+
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-top: 1px solid rgba(201, 169, 110, 0.15);
+    padding-top: 1rem;
+  }
+
+  .review-avatar {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--mid);
+    flex-shrink: 0;
+  }
+
+  .review-name {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--dark);
+    letter-spacing: 0.05em;
+  }
+
+  .review-source {
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.8s ease both; animation-delay: 0.1s; }
+  .hero-title    { animation: fadeUp 0.8s ease both; animation-delay: 0.25s; }
+  .hero-subtitle { animation: fadeUp 0.8s ease both; animation-delay: 0.4s; }
+  .btn-primary   { animation: fadeUp 0.8s ease both; animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 1.5rem 3rem; }
+    .hero-right { height: 260px; }
+
+    .section-divider { padding: 0 1.5rem; }
+    .services { padding: 3rem 1.5rem 5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-category { padding: 2rem 1.5rem; }
+
+    .address-bar { padding: 1rem 1.5rem; gap: 1.2rem; }
+    .reviews { padding: 4rem 1.5rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    
+    footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nagelstudio <span>Sky</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#booking">Kontakt</a></li>
+    <li><a href="#booking">Termin buchen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Nagelstudio · Staufenberg</p>
+    <h1 class="hero-title">Schönheit<br>die <em>begeistert.</em></h1>
+    <p class="hero-subtitle">
+      Exklusive Nagelpflege auf höchstem Niveau – von der Maniküre bis zur russischen Pediküre. 
+      Ihr Wohlbefinden ist unsere Leidenschaft.
+    </p>
+    <a href="#booking" class="btn-primary">Termin vereinbaren</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-badge">
+      <div class="stars">★★★★★</div>
+      <div class="rating">5.0</div>
+      <div class="label">Google</div>
+    </div>
+    <div class="hero-decoration">
+      <div class="hero-big-text">Sky</div>
+    </div>
+    <div class="hero-ornament">Luxus · Pflege · Leidenschaft</div>
+  </div>
+</section>
+
+<!-- ADDRESS BAR -->
+<div class="address-bar">
+  <div class="address-bar-item"><span>📍</span> Kasseler Str. 44C, 34355 Staufenberg</div>
+  <div class="address-bar-item"><span>📞</span> 0151 19440170</div>
+  <div class="address-bar-item"><span>🕐</span> Mo – Fr &nbsp;10:30 – 18:00 Uhr</div>
+</div>
+
+<!-- SERVICES -->
+<div class="section-divider"><span>Unsere Leistungen</span></div>
+
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="section-label">Preisliste</p>
+    <h2 class="section-title">Luxuspflege für<br><em>Hände & Füße</em></h2>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Maniküre -->
+    <div class="service-category">
+      <div class="service-category-title">Maniküre</div>
+      <div class="service-category-sub">Hand &amp; Nageldesign</div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Maniküre (ohne Farbe)</div>
+          <div class="service-meta">45 min.</div>
+        </div>
+        <div class="service-price">40 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Nagelverlängerung</div>
+          <div class="service-meta">2 Std.</div>
+        </div>
+        <div class="service-price">95 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Shellac Maniküre</div>
+          <div class="service-meta">1 Std. 30 min.</div>
+        </div>
+        <div class="service-price">65 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Auffüllen Natur</div>
+          <div class="service-meta">1 Std. 30 min.</div>
+        </div>
+        <div class="service-price">60 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Auffüllen Farbe</div>
+          <div class="service-meta">1 Std. 30 min.</div>
+        </div>
+        <div class="service-price">65 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Auffüllen (Fremdarbeit)</div>
+          <div class="service-meta">1 Std. 45 min.</div>
+        </div>
+        <div class="service-price">70 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Auffüllen French / Babyboomer</div>
+          <div class="service-meta">1 Std. 30 min.</div>
+        </div>
+        <div class="service-price">70 €</div>
+      </div>
+    </div>
+
+    <!-- Pediküre -->
+    <div class="service-category">
+      <div class="service-category-title">Pediküre</div>
+      <div class="service-category-sub">Russische Fußpflege</div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Russische Pediküre (ohne Shellac)</div>
+          <div class="service-meta">1 Std. 15 min.</div>
+        </div>
+        <div class="service-price">65 €</div>
+      </div>
+
+      <div class="service-item">
+        <div>
+          <div class="service-name">Russische Pediküre mit Shellac</div>
+          <div class="service-meta">1 Std. 15 min.</div>
+        </div>
+        <div class="service-price">70 €</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <p class="section-label">Kundenstimmen</p>
+    <h2 class="section-title">Was unsere Kundinnen<br><em>sagen</em></h2>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Ich bin absolut begeistert! Die Nägel sehen traumhaft aus und halten super lange. Die Atmosphäre ist sehr angenehm und entspannend. Ich komme definitiv wieder!</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sarah M.</div>
+          <div class="review-source">Google Bewertung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Die russische Pediküre war fantastisch – so sorgfältig und professionell. Meine Füße fühlen sich wieder wunderbar an. Sehr empfehlenswert!</p>
+      <div class="review-author">
+        <div class="review-avatar">L</div>
+        <div>
+          <div class="review-name">Laura K.</div>
+          <div class="review-source">Google Bewertung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Bestes Nagelstudio in der Umgebung! Die Nagelverlängerung sieht natürlich und elegant aus. Top Qualität, faire Preise und sehr freundlich. Vielen Dank!</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Mira T.</div>
+          <div class="review-source">Google Bewertung</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section class="booking" id="booking">
+  <div>
+    <p class="booking-label">Terminvereinbarung</p>
+    <h2 class="booking-title">Buchen Sie Ihren<br><em>Wunschtermin</em></h2>
+    <p class="booking-text">
+      Termine werden ausschließlich telefonisch vergeben. Rufen Sie uns einfach an – 
+      wir freuen uns auf Sie!
+    </p>
+    <a href="tel:+4915119440170" class="btn-gold">Jetzt anrufen</a>
+  </div>
+
+  <div class="contact-details">
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Telefon</div>
+        <div class="contact-value"><a href="tel:+4915119440170" style="color:inherit;text-decoration:none;">0151 19440170</a></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Adresse</div>
+        <div class="contact-value">Kasseler Str. 44C<br>34355 Staufenberg</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <div class="contact-label">Öffnungszeiten</div>
+        <div class="contact-value">Montag – Freitag<br>10:30 – 18:00 Uhr</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon">⭐</div>
+      <div>
+        <div class="contact-label">Bewertung</div>
+        <div class="contact-value">5,0 von 5 – Google Reviews<br>23 Bewertungen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nagelstudio <span>Sky</span></div>
+  <div class="footer-copy">© 2026 Nagelstudio Sky · Staufenberg</div>
+</footer>
+
+</body>
+</html>
